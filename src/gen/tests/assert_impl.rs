@@ -4,231 +4,120 @@
 // It is not intended for manual editing.
 
 #![cfg_attr(rustfmt, rustfmt::skip)]
-#![allow(
-    dead_code,
-    unused_macros,
-    clippy::std_instead_of_alloc,
-    clippy::std_instead_of_core,
-)]
-fn assert_send<T: ?Sized + Send>() {}
-fn assert_sync<T: ?Sized + Sync>() {}
-fn assert_unpin<T: ?Sized + Unpin>() {}
-fn assert_unwind_safe<T: ?Sized + std::panic::UnwindSafe>() {}
-fn assert_ref_unwind_safe<T: ?Sized + std::panic::RefUnwindSafe>() {}
-macro_rules! assert_not_send {
-    ($ty:ty) => {
-        static_assertions::assert_not_impl_all!($ty : Send);
-    };
-}
-macro_rules! assert_not_sync {
-    ($ty:ty) => {
-        static_assertions::assert_not_impl_all!($ty : Sync);
-    };
-}
-macro_rules! assert_not_unpin {
-    ($ty:ty) => {
-        static_assertions::assert_not_impl_all!($ty : Unpin);
-    };
-}
-macro_rules! assert_not_unwind_safe {
-    ($ty:ty) => {
-        static_assertions::assert_not_impl_all!($ty : std::panic::UnwindSafe);
-    };
-}
-macro_rules! assert_not_ref_unwind_safe {
-    ($ty:ty) => {
-        static_assertions::assert_not_impl_all!($ty : std::panic::RefUnwindSafe);
-    };
-}
-const _: fn() = || {
-    assert_send::<crate::error::Error>();
-    assert_sync::<crate::error::Error>();
-    assert_unpin::<crate::error::Error>();
-    assert_not_unwind_safe!(crate::error::Error);
-    assert_not_ref_unwind_safe!(crate::error::Error);
-    assert_send::<crate::Dependabot>();
-    assert_sync::<crate::Dependabot>();
-    assert_unpin::<crate::Dependabot>();
-    assert_unwind_safe::<crate::Dependabot>();
-    assert_ref_unwind_safe::<crate::Dependabot>();
-    assert_send::<crate::v1::Dependabot>();
-    assert_sync::<crate::v1::Dependabot>();
-    assert_unpin::<crate::v1::Dependabot>();
-    assert_unwind_safe::<crate::v1::Dependabot>();
-    assert_ref_unwind_safe::<crate::v1::Dependabot>();
-    assert_send::<crate::v1::UpdateConfig>();
-    assert_sync::<crate::v1::UpdateConfig>();
-    assert_unpin::<crate::v1::UpdateConfig>();
-    assert_unwind_safe::<crate::v1::UpdateConfig>();
-    assert_ref_unwind_safe::<crate::v1::UpdateConfig>();
-    assert_send::<crate::v1::PackageManager>();
-    assert_sync::<crate::v1::PackageManager>();
-    assert_unpin::<crate::v1::PackageManager>();
-    assert_unwind_safe::<crate::v1::PackageManager>();
-    assert_ref_unwind_safe::<crate::v1::PackageManager>();
-    assert_send::<crate::v1::UpdateSchedule>();
-    assert_sync::<crate::v1::UpdateSchedule>();
-    assert_unpin::<crate::v1::UpdateSchedule>();
-    assert_unwind_safe::<crate::v1::UpdateSchedule>();
-    assert_ref_unwind_safe::<crate::v1::UpdateSchedule>();
-    assert_send::<crate::v1::AllowedUpdate>();
-    assert_sync::<crate::v1::AllowedUpdate>();
-    assert_unpin::<crate::v1::AllowedUpdate>();
-    assert_unwind_safe::<crate::v1::AllowedUpdate>();
-    assert_ref_unwind_safe::<crate::v1::AllowedUpdate>();
-    assert_send::<crate::v1::AllowedUpdateMatch>();
-    assert_sync::<crate::v1::AllowedUpdateMatch>();
-    assert_unpin::<crate::v1::AllowedUpdateMatch>();
-    assert_unwind_safe::<crate::v1::AllowedUpdateMatch>();
-    assert_ref_unwind_safe::<crate::v1::AllowedUpdateMatch>();
-    assert_send::<crate::v1::AllowedDependencyType>();
-    assert_sync::<crate::v1::AllowedDependencyType>();
-    assert_unpin::<crate::v1::AllowedDependencyType>();
-    assert_unwind_safe::<crate::v1::AllowedDependencyType>();
-    assert_ref_unwind_safe::<crate::v1::AllowedDependencyType>();
-    assert_send::<crate::v1::AllowedUpdateType>();
-    assert_sync::<crate::v1::AllowedUpdateType>();
-    assert_unpin::<crate::v1::AllowedUpdateType>();
-    assert_unwind_safe::<crate::v1::AllowedUpdateType>();
-    assert_ref_unwind_safe::<crate::v1::AllowedUpdateType>();
-    assert_send::<crate::v1::IgnoredUpdate>();
-    assert_sync::<crate::v1::IgnoredUpdate>();
-    assert_unpin::<crate::v1::IgnoredUpdate>();
-    assert_unwind_safe::<crate::v1::IgnoredUpdate>();
-    assert_ref_unwind_safe::<crate::v1::IgnoredUpdate>();
-    assert_send::<crate::v1::IgnoredUpdateMatch>();
-    assert_sync::<crate::v1::IgnoredUpdateMatch>();
-    assert_unpin::<crate::v1::IgnoredUpdateMatch>();
-    assert_unwind_safe::<crate::v1::IgnoredUpdateMatch>();
-    assert_ref_unwind_safe::<crate::v1::IgnoredUpdateMatch>();
-    assert_send::<crate::v1::AutomergedUpdate>();
-    assert_sync::<crate::v1::AutomergedUpdate>();
-    assert_unpin::<crate::v1::AutomergedUpdate>();
-    assert_unwind_safe::<crate::v1::AutomergedUpdate>();
-    assert_ref_unwind_safe::<crate::v1::AutomergedUpdate>();
-    assert_send::<crate::v1::AutomergedUpdateMatch>();
-    assert_sync::<crate::v1::AutomergedUpdateMatch>();
-    assert_unpin::<crate::v1::AutomergedUpdateMatch>();
-    assert_unwind_safe::<crate::v1::AutomergedUpdateMatch>();
-    assert_ref_unwind_safe::<crate::v1::AutomergedUpdateMatch>();
-    assert_send::<crate::v1::AutomergedDependencyType>();
-    assert_sync::<crate::v1::AutomergedDependencyType>();
-    assert_unpin::<crate::v1::AutomergedDependencyType>();
-    assert_unwind_safe::<crate::v1::AutomergedDependencyType>();
-    assert_ref_unwind_safe::<crate::v1::AutomergedDependencyType>();
-    assert_send::<crate::v1::AutomergedUpdateType>();
-    assert_sync::<crate::v1::AutomergedUpdateType>();
-    assert_unpin::<crate::v1::AutomergedUpdateType>();
-    assert_unwind_safe::<crate::v1::AutomergedUpdateType>();
-    assert_ref_unwind_safe::<crate::v1::AutomergedUpdateType>();
-    assert_send::<crate::v1::VersionRequirementUpdate>();
-    assert_sync::<crate::v1::VersionRequirementUpdate>();
-    assert_unpin::<crate::v1::VersionRequirementUpdate>();
-    assert_unwind_safe::<crate::v1::VersionRequirementUpdate>();
-    assert_ref_unwind_safe::<crate::v1::VersionRequirementUpdate>();
-    assert_send::<crate::v1::CommitMessage>();
-    assert_sync::<crate::v1::CommitMessage>();
-    assert_unpin::<crate::v1::CommitMessage>();
-    assert_unwind_safe::<crate::v1::CommitMessage>();
-    assert_ref_unwind_safe::<crate::v1::CommitMessage>();
-    assert_send::<crate::v2::Dependabot>();
-    assert_sync::<crate::v2::Dependabot>();
-    assert_unpin::<crate::v2::Dependabot>();
-    assert_unwind_safe::<crate::v2::Dependabot>();
-    assert_ref_unwind_safe::<crate::v2::Dependabot>();
-    assert_send::<crate::v2::Update>();
-    assert_sync::<crate::v2::Update>();
-    assert_unpin::<crate::v2::Update>();
-    assert_unwind_safe::<crate::v2::Update>();
-    assert_ref_unwind_safe::<crate::v2::Update>();
-    assert_send::<crate::v2::PackageEcosystem>();
-    assert_sync::<crate::v2::PackageEcosystem>();
-    assert_unpin::<crate::v2::PackageEcosystem>();
-    assert_unwind_safe::<crate::v2::PackageEcosystem>();
-    assert_ref_unwind_safe::<crate::v2::PackageEcosystem>();
-    assert_send::<crate::v2::Schedule>();
-    assert_sync::<crate::v2::Schedule>();
-    assert_unpin::<crate::v2::Schedule>();
-    assert_unwind_safe::<crate::v2::Schedule>();
-    assert_ref_unwind_safe::<crate::v2::Schedule>();
-    assert_send::<crate::v2::Interval>();
-    assert_sync::<crate::v2::Interval>();
-    assert_unpin::<crate::v2::Interval>();
-    assert_unwind_safe::<crate::v2::Interval>();
-    assert_ref_unwind_safe::<crate::v2::Interval>();
-    assert_send::<crate::v2::Day>();
-    assert_sync::<crate::v2::Day>();
-    assert_unpin::<crate::v2::Day>();
-    assert_unwind_safe::<crate::v2::Day>();
-    assert_ref_unwind_safe::<crate::v2::Day>();
-    assert_send::<crate::v2::Allow>();
-    assert_sync::<crate::v2::Allow>();
-    assert_unpin::<crate::v2::Allow>();
-    assert_unwind_safe::<crate::v2::Allow>();
-    assert_ref_unwind_safe::<crate::v2::Allow>();
-    assert_send::<crate::v2::DependencyType>();
-    assert_sync::<crate::v2::DependencyType>();
-    assert_unpin::<crate::v2::DependencyType>();
-    assert_unwind_safe::<crate::v2::DependencyType>();
-    assert_ref_unwind_safe::<crate::v2::DependencyType>();
-    assert_send::<crate::v2::CommitMessage>();
-    assert_sync::<crate::v2::CommitMessage>();
-    assert_unpin::<crate::v2::CommitMessage>();
-    assert_unwind_safe::<crate::v2::CommitMessage>();
-    assert_ref_unwind_safe::<crate::v2::CommitMessage>();
-    assert_send::<crate::v2::CommitMessageInclude>();
-    assert_sync::<crate::v2::CommitMessageInclude>();
-    assert_unpin::<crate::v2::CommitMessageInclude>();
-    assert_unwind_safe::<crate::v2::CommitMessageInclude>();
-    assert_ref_unwind_safe::<crate::v2::CommitMessageInclude>();
-    assert_send::<crate::v2::Ignore>();
-    assert_sync::<crate::v2::Ignore>();
-    assert_unpin::<crate::v2::Ignore>();
-    assert_unwind_safe::<crate::v2::Ignore>();
-    assert_ref_unwind_safe::<crate::v2::Ignore>();
-    assert_send::<crate::v2::UpdateType>();
-    assert_sync::<crate::v2::UpdateType>();
-    assert_unpin::<crate::v2::UpdateType>();
-    assert_unwind_safe::<crate::v2::UpdateType>();
-    assert_ref_unwind_safe::<crate::v2::UpdateType>();
-    assert_send::<crate::v2::InsecureExternalCodeExecution>();
-    assert_sync::<crate::v2::InsecureExternalCodeExecution>();
-    assert_unpin::<crate::v2::InsecureExternalCodeExecution>();
-    assert_unwind_safe::<crate::v2::InsecureExternalCodeExecution>();
-    assert_ref_unwind_safe::<crate::v2::InsecureExternalCodeExecution>();
-    assert_send::<crate::v2::PullRequestBranchName>();
-    assert_sync::<crate::v2::PullRequestBranchName>();
-    assert_unpin::<crate::v2::PullRequestBranchName>();
-    assert_unwind_safe::<crate::v2::PullRequestBranchName>();
-    assert_ref_unwind_safe::<crate::v2::PullRequestBranchName>();
-    assert_send::<crate::v2::Separator>();
-    assert_sync::<crate::v2::Separator>();
-    assert_unpin::<crate::v2::Separator>();
-    assert_unwind_safe::<crate::v2::Separator>();
-    assert_ref_unwind_safe::<crate::v2::Separator>();
-    assert_send::<crate::v2::RebaseStrategy>();
-    assert_sync::<crate::v2::RebaseStrategy>();
-    assert_unpin::<crate::v2::RebaseStrategy>();
-    assert_unwind_safe::<crate::v2::RebaseStrategy>();
-    assert_ref_unwind_safe::<crate::v2::RebaseStrategy>();
-    assert_send::<crate::v2::VersioningStrategy>();
-    assert_sync::<crate::v2::VersioningStrategy>();
-    assert_unpin::<crate::v2::VersioningStrategy>();
-    assert_unwind_safe::<crate::v2::VersioningStrategy>();
-    assert_ref_unwind_safe::<crate::v2::VersioningStrategy>();
-    assert_send::<crate::v2::Registries>();
-    assert_sync::<crate::v2::Registries>();
-    assert_unpin::<crate::v2::Registries>();
-    assert_unwind_safe::<crate::v2::Registries>();
-    assert_ref_unwind_safe::<crate::v2::Registries>();
-    assert_send::<crate::v2::Registry>();
-    assert_sync::<crate::v2::Registry>();
-    assert_unpin::<crate::v2::Registry>();
-    assert_unwind_safe::<crate::v2::Registry>();
-    assert_ref_unwind_safe::<crate::v2::Registry>();
-    assert_send::<crate::v2::RegistryType>();
-    assert_sync::<crate::v2::RegistryType>();
-    assert_unpin::<crate::v2::RegistryType>();
-    assert_unwind_safe::<crate::v2::RegistryType>();
-    assert_ref_unwind_safe::<crate::v2::RegistryType>();
-};
+test_helper::assert_value!(
+    crate ::error::Error : Send & Sync & Unpin & ! UnwindSafe & ! RefUnwindSafe
+);
+test_helper::assert_value!(
+    crate ::Dependabot : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
+);
+test_helper::assert_value!(
+    crate ::v1::Dependabot : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
+);
+test_helper::assert_value!(
+    crate ::v1::UpdateConfig : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
+);
+test_helper::assert_value!(
+    crate ::v1::PackageManager : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
+);
+test_helper::assert_value!(
+    crate ::v1::UpdateSchedule : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
+);
+test_helper::assert_value!(
+    crate ::v1::AllowedUpdate : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
+);
+test_helper::assert_value!(
+    crate ::v1::AllowedUpdateMatch : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
+);
+test_helper::assert_value!(
+    crate ::v1::AllowedDependencyType : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
+);
+test_helper::assert_value!(
+    crate ::v1::AllowedUpdateType : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
+);
+test_helper::assert_value!(
+    crate ::v1::IgnoredUpdate : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
+);
+test_helper::assert_value!(
+    crate ::v1::IgnoredUpdateMatch : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
+);
+test_helper::assert_value!(
+    crate ::v1::AutomergedUpdate : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
+);
+test_helper::assert_value!(
+    crate ::v1::AutomergedUpdateMatch : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
+);
+test_helper::assert_value!(
+    crate ::v1::AutomergedDependencyType : Send & Sync & Unpin & UnwindSafe &
+    RefUnwindSafe
+);
+test_helper::assert_value!(
+    crate ::v1::AutomergedUpdateType : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
+);
+test_helper::assert_value!(
+    crate ::v1::VersionRequirementUpdate : Send & Sync & Unpin & UnwindSafe &
+    RefUnwindSafe
+);
+test_helper::assert_value!(
+    crate ::v1::CommitMessage : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
+);
+test_helper::assert_value!(
+    crate ::v2::Dependabot : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
+);
+test_helper::assert_value!(
+    crate ::v2::Update : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
+);
+test_helper::assert_value!(
+    crate ::v2::PackageEcosystem : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
+);
+test_helper::assert_value!(
+    crate ::v2::Schedule : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
+);
+test_helper::assert_value!(
+    crate ::v2::Interval : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
+);
+test_helper::assert_value!(
+    crate ::v2::Day : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
+);
+test_helper::assert_value!(
+    crate ::v2::Allow : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
+);
+test_helper::assert_value!(
+    crate ::v2::DependencyType : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
+);
+test_helper::assert_value!(
+    crate ::v2::CommitMessage : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
+);
+test_helper::assert_value!(
+    crate ::v2::CommitMessageInclude : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
+);
+test_helper::assert_value!(
+    crate ::v2::Ignore : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
+);
+test_helper::assert_value!(
+    crate ::v2::UpdateType : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
+);
+test_helper::assert_value!(
+    crate ::v2::InsecureExternalCodeExecution : Send & Sync & Unpin & UnwindSafe &
+    RefUnwindSafe
+);
+test_helper::assert_value!(
+    crate ::v2::PullRequestBranchName : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
+);
+test_helper::assert_value!(
+    crate ::v2::Separator : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
+);
+test_helper::assert_value!(
+    crate ::v2::RebaseStrategy : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
+);
+test_helper::assert_value!(
+    crate ::v2::VersioningStrategy : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
+);
+test_helper::assert_value!(
+    crate ::v2::Registries : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
+);
+test_helper::assert_value!(
+    crate ::v2::Registry : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
+);
+test_helper::assert_value!(
+    crate ::v2::RegistryType : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
+);
