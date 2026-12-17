@@ -4,120 +4,98 @@
 // It is not intended for manual editing.
 
 #![cfg_attr(rustfmt, rustfmt::skip)]
-test_helper::assert_value!(
+#[allow(unused_imports)]
+use test_helper::{
+    assert_value, marker::{NotRefUnwindSafe, NotSend, NotSync, NotUnpin, NotUnwindSafe},
+};
+assert_value!(
     crate ::error::Error : Send & Sync & Unpin & ! UnwindSafe & ! RefUnwindSafe
 );
-test_helper::assert_value!(
-    crate ::Dependabot : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
-);
-test_helper::assert_value!(
-    crate ::v1::Dependabot : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
-);
-test_helper::assert_value!(
+assert_value!(crate ::Dependabot : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe);
+assert_value!(crate ::v1::Dependabot : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe);
+assert_value!(
     crate ::v1::UpdateConfig : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
 );
-test_helper::assert_value!(
+assert_value!(
     crate ::v1::PackageManager : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
 );
-test_helper::assert_value!(
+assert_value!(
     crate ::v1::UpdateSchedule : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
 );
-test_helper::assert_value!(
+assert_value!(
     crate ::v1::AllowedUpdate : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
 );
-test_helper::assert_value!(
+assert_value!(
     crate ::v1::AllowedUpdateMatch : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
 );
-test_helper::assert_value!(
+assert_value!(
     crate ::v1::AllowedDependencyType : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
 );
-test_helper::assert_value!(
+assert_value!(
     crate ::v1::AllowedUpdateType : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
 );
-test_helper::assert_value!(
+assert_value!(
     crate ::v1::IgnoredUpdate : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
 );
-test_helper::assert_value!(
+assert_value!(
     crate ::v1::IgnoredUpdateMatch : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
 );
-test_helper::assert_value!(
+assert_value!(
     crate ::v1::AutomergedUpdate : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
 );
-test_helper::assert_value!(
+assert_value!(
     crate ::v1::AutomergedUpdateMatch : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
 );
-test_helper::assert_value!(
+assert_value!(
     crate ::v1::AutomergedDependencyType : Send & Sync & Unpin & UnwindSafe &
     RefUnwindSafe
 );
-test_helper::assert_value!(
+assert_value!(
     crate ::v1::AutomergedUpdateType : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
 );
-test_helper::assert_value!(
+assert_value!(
     crate ::v1::VersionRequirementUpdate : Send & Sync & Unpin & UnwindSafe &
     RefUnwindSafe
 );
-test_helper::assert_value!(
+assert_value!(
     crate ::v1::CommitMessage : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
 );
-test_helper::assert_value!(
-    crate ::v2::Dependabot : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
-);
-test_helper::assert_value!(
-    crate ::v2::Update : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
-);
-test_helper::assert_value!(
+assert_value!(crate ::v2::Dependabot : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe);
+assert_value!(crate ::v2::Update : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe);
+assert_value!(
     crate ::v2::PackageEcosystem : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
 );
-test_helper::assert_value!(
-    crate ::v2::Schedule : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
-);
-test_helper::assert_value!(
-    crate ::v2::Interval : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
-);
-test_helper::assert_value!(
-    crate ::v2::Day : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
-);
-test_helper::assert_value!(
-    crate ::v2::Allow : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
-);
-test_helper::assert_value!(
+assert_value!(crate ::v2::Schedule : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe);
+assert_value!(crate ::v2::Interval : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe);
+assert_value!(crate ::v2::Day : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe);
+assert_value!(crate ::v2::Allow : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe);
+assert_value!(
     crate ::v2::DependencyType : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
 );
-test_helper::assert_value!(
+assert_value!(
     crate ::v2::CommitMessage : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
 );
-test_helper::assert_value!(
+assert_value!(
     crate ::v2::CommitMessageInclude : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
 );
-test_helper::assert_value!(
-    crate ::v2::Ignore : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
-);
-test_helper::assert_value!(
-    crate ::v2::UpdateType : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
-);
-test_helper::assert_value!(
+assert_value!(crate ::v2::Ignore : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe);
+assert_value!(crate ::v2::UpdateType : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe);
+assert_value!(
     crate ::v2::InsecureExternalCodeExecution : Send & Sync & Unpin & UnwindSafe &
     RefUnwindSafe
 );
-test_helper::assert_value!(
+assert_value!(
     crate ::v2::PullRequestBranchName : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
 );
-test_helper::assert_value!(
-    crate ::v2::Separator : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
-);
-test_helper::assert_value!(
+assert_value!(crate ::v2::Separator : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe);
+assert_value!(
     crate ::v2::RebaseStrategy : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
 );
-test_helper::assert_value!(
+assert_value!(
     crate ::v2::VersioningStrategy : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
 );
-test_helper::assert_value!(
-    crate ::v2::Registries : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
-);
-test_helper::assert_value!(
-    crate ::v2::Registry : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
-);
-test_helper::assert_value!(
+assert_value!(crate ::v2::Registries : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe);
+assert_value!(crate ::v2::Registry : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe);
+assert_value!(
     crate ::v2::RegistryType : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
 );
