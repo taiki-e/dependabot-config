@@ -84,12 +84,11 @@ fn serde_attr(attrs: &[syn::Attribute], name: &str) -> Option<String> {
         })
         .flatten()
     {
-        if let syn::Meta::NameValue(nv) = meta {
-            if nv.path.is_ident(name) {
-                if let Expr::Lit(ExprLit { lit: syn::Lit::Str(s), .. }) = nv.value {
-                    return Some(s.value());
-                }
-            }
+        if let syn::Meta::NameValue(nv) = meta
+            && nv.path.is_ident(name)
+            && let Expr::Lit(ExprLit { lit: syn::Lit::Str(s), .. }) = nv.value
+        {
+            return Some(s.value());
         }
     }
     None
